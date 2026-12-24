@@ -1,0 +1,6 @@
+# Tidak dipakai situs: desain detail dan alat pembuatnya
+model/rama.glb
+model/rama-parts.npz
+model/build_rama.py
+model/__pycache__/
+README.md

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oryza Ilyas Aryaduta</title>
+<meta name="description" content="Portfolio of Oryza Ilyas Aryaduta, electronics engineering student at Politeknik Negeri Semarang: robotics, embedded systems and IoT.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero wrap">
+  <nav aria-label="Main">
+    <a href="#top" id="top">Oryza Ilyas Aryaduta</a>
+    <a href="#thesis">Thesis</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="intro">
+    <h1>I build robots and connected devices</h1>
+    <p>I'm Oryza, an electronics engineering student at Politeknik Negeri Semarang. I work across circuit boards, firmware and the software on top. My latest project teaches a hospital assistant robot to follow a person.</p>
+    <div class="links">
+      <a href="CV-Oryza-Ilyas-Aryaduta.pdf">Read my CV</a>
+      <a href="https://github.com/Oryza-tech">GitHub</a>
+      <a href="https://www.linkedin.com/in/oryzailyas">LinkedIn</a>
+    </div>
+  </div>
+  <div class="scene" id="scene">
+    <div class="beam" id="beam"></div>
+    <div class="robot" id="robot"><img src="img/robot.webp" width="493" height="1281" draggable="false" alt="3D model of RAMA 3.0, a tall blue robot with three trays"></div>
+    <figure class="target" id="target">
+      <div class="box"><img src="img/oryza.webp" width="785" height="922" draggable="false" alt="Portrait of Oryza"></div>
+      <figcaption><span>Target distance: </span><b id="distance">1.35 m</b></figcaption>
+    </figure>
+  </div>
+  <div class="floor"><p class="hint" id="hint" hidden>Drag my photo, tap the floor, or use the arrow keys. The robot follows, stops 1.35 m away and never reverses. Drag the robot to turn it.</p></div>
+</header>
+
+<main>
+<section class="thesis band wrap" id="thesis">
+  <div class="split">
+    <h2>A medical robot that follows its person</h2>
+    <div>
+      <p>RAMA 3.0 is an assistant robot meant to accompany healthcare workers. For my undergraduate thesis (2026) I designed its human-following mode on ROS 2, running on an NVIDIA Jetson Xavier NX.</p>
+      <p>A depth camera finds people with YOLOv8n. A lightweight tracker fills the gaps between detections, and a Kalman filter with clothing colours keeps hold of the right person. A 30 Hz controller then steers the robot to stay 1.35 m behind.</p>
+    </div>
+  </div>
+  <div class="frames">
+    <img src="img/follow-383.webp" alt="Robot camera view: person locked in a green box, walking down a corridor">
+    <img src="img/follow-371.webp" alt="Robot camera view: person locked beside a doorway">
+    <img src="img/follow-395.webp" alt="Robot camera view: person locked while turning">
+    <img src="img/follow-401.webp" alt="Robot camera view: person locked near a window">
+  </div>
+  <p class="note">Frames from the robot's own camera during a following test.</p>
+
+  <div class="split data">
+    <div>
+      <h3>Calibration cut the distance error from 27 cm to 3.9 cm</h3>
+      <svg id="chart" role="img" aria-label="Distance read by the robot at 0.5 to 3 metres, before and after calibration. After calibration, readings stay close to the true distance."></svg>
+      <p class="note">Distance read by the robot against a tape measure. A repeat session gave an average error of 8.6 cm.</p>
+    </div>
+    <div>
+      <dl class="nums">
+        <div><dt>detection rate from 0.5 to 3 m</dt><dd>100%</dd></div>
+        <div><dt>average tracking rate</dt><dd>21.5 Hz</dd></div>
+        <div><dt>average distance error while following, best tuning</dt><dd>18.7 cm</dd></div>
+        <div><dt>average delay from forward command to wheel motion</dt><dd>0.16 s</dd></div>
+      </dl>
+      <p class="limit"><b>What doesn't work yet:</b> when someone in similar clothes fully blocked the target, the robot kept its lock in only 1 of 5 trials. Colour alone isn't enough, so the next step is a learned re-identification model.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band wrap" id="projects">
+  <h2>Other projects</h2>
+  <div id="big"></div>
+  <div id="small"></div>
+  <noscript><p>Turn on JavaScript to see the project list.</p></noscript>
+</section>
+
+<section class="about band wrap" id="about">
+  <h2>Background</h2>
+  <div class="cols">
+    <div><h3>Education</h3><ul>
+      <li><b>Politeknik Negeri Semarang</b><span>Applied Bachelor's in Electronics Engineering Technology, 2023 to present</span></li>
+      <li><b>SMA Trensains Muhammadiyah Sragen</b><span>Natural Sciences, graduated 2023</span></li>
+    </ul></div>
+    <div><h3>Awards</h3><ul>
+      <li><b>Gold medal, IIIEX 2026</b><span>Indonesia International Invention Expo</span></li>
+      <li><b>Silver medal, IIIEX 2025</b><span>Indonesia International Invention Expo</span></li>
+      <li><b>Gold medal, AISEEF 2023</b><span>ASEAN Innovative Science Environmental and Entrepreneur Fair</span></li>
+      <li><b>Silver medal, I2ASPO 2022</b><span>Indonesia International Applied Science Project Olympiad</span></li>
+    </ul></div>
+    <div><h3>Skills</h3><ul>
+      <li><b>Embedded systems</b><span>ESP32, Arduino, M5Stack, sensor interfacing, Modbus</span></li>
+      <li><b>Robotics</b><span>ROS 2, RGB-D vision, tracking, wheel odometry</span></li>
+      <li><b>Hardware</b><span>PCB design, prototyping, SOLIDWORKS</span></li>
+      <li><b>Languages</b><span>Indonesian (native), English (limited working), Arabic (elementary)</span></li>
+    </ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="band wrap" id="contact">
+  <h2>Have something to build? Write to me.</h2>
+  <div class="links">
+    <a href="mailto:oryza.ilyass@gmail.com">oryza.ilyass@gmail.com</a>
+    <a href="https://www.linkedin.com/in/oryzailyas">LinkedIn</a>
+    <a href="https://github.com/Oryza-tech">GitHub</a>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script src="model/rama-model.js"></script>
+<script src="model/rama-view.js"></script>
+<script src="robot.js"></script>
+</body>
+</html>
