@@ -54,7 +54,7 @@
     const gap = Math.max(0, gapOn(face, rx));
     const tilt = calm.matches ? 0 : clamp(v / ppm, -3, 3) * 0.6;
     robot.style.transform = `translateX(${rx}px) rotate(${tilt}deg)`;
-    robot.classList.toggle("left", face < 0);
+    robot.classList.toggle("back", face < 0);
     target.style.transform = `translateX(${tx}px)`;
     const from = face > 0 ? rx + rw : tx + tw;
     beam.style.clipPath = `inset(-4px ${W - from - gap}px 0 ${from}px)`;
