@@ -3,114 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Oryza Ilyas Aryaduta</title>
+<meta name="theme-color" content="#c1dbd0">
+<title>Oryza Ilyas Aryaduta, robotics and embedded systems</title>
 <meta name="description" content="Portfolio of Oryza Ilyas Aryaduta, electronics engineering student at Politeknik Negeri Semarang: robotics, embedded systems and IoT.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oryza-tech.github.io/rama/">
+<meta property="og:title" content="Oryza Ilyas Aryaduta, robotics and embedded systems">
+<meta property="og:description" content="I build robots and connected devices. My latest project teaches a hospital assistant robot to follow a person.">
+<meta property="og:image" content="https://oryza-tech.github.io/rama/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero wrap">
-  <nav aria-label="Main">
-    <a href="#top" id="top">Oryza Ilyas Aryaduta</a>
-    <a href="#thesis">Thesis</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
-  </nav>
+<a class="skip" href="#thesis">Skip to the work</a>
+<nav aria-label="Main">
+  <a href="#top">Oryza Ilyas Aryaduta</a>
+  <a href="#thesis">Thesis</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+<div class="page" id="page">
+<svg class="tape" id="tape" aria-hidden="true"><path/></svg>
+<div class="rider" id="rider" aria-hidden="true"></div>
+
+<header class="hero">
   <div class="intro">
     <h1>I build robots and connected devices</h1>
-    <p>I'm Oryza, an electronics engineering student at Politeknik Negeri Semarang. I work across circuit boards, firmware and the software on top. My latest project teaches a hospital assistant robot to follow a person.</p>
-    <div class="links">
-      <a href="CV-Oryza-Ilyas-Aryaduta.pdf">Read my CV</a>
-      <a href="https://github.com/Oryza-tech">GitHub</a>
-      <a href="https://www.linkedin.com/in/oryzailyas">LinkedIn</a>
-    </div>
+    <p>I'm Oryza, a final-year electronics engineering student at Politeknik Negeri Semarang. I work from the circuit board to the software on top. My latest project teaches a hospital assistant robot to follow a person.</p>
+    <p class="links"><a class="cta" href="CV-Oryza-Ilyas-Aryaduta.pdf">Read my CV</a><a href="https://github.com/Oryza-tech">GitHub</a><a href="https://www.linkedin.com/in/oryzailyas">LinkedIn</a></p>
   </div>
   <div class="scene" id="scene">
     <div class="beam" id="beam"></div>
     <div class="robot" id="robot"><img src="img/robot.webp" width="493" height="1281" draggable="false" alt="3D model of RAMA 3.0, a tall blue robot with three trays"></div>
-    <figure class="target" id="target">
-      <div class="box"><img src="img/oryza.webp" width="785" height="922" draggable="false" alt="Portrait of Oryza"></div>
-      <figcaption><span>Target distance: </span><b id="distance">1.35 m</b></figcaption>
-    </figure>
+    <div class="target" id="target">
+      <div class="box"><img src="img/oryza.webp" width="785" height="985" draggable="false" alt="Oryza smiling with arms crossed, in a navy Politeknik Negeri Semarang jacket"></div>
+      <div class="tag"><span>Target distance: </span><b id="distance">1.35 m</b></div>
+    </div>
   </div>
-  <div class="floor"><p class="hint" id="hint" hidden>Drag my photo, tap the floor, or use the arrow keys. The robot follows, stops 1.35 m away and never reverses. Drag the robot to turn it.</p></div>
+  <p class="hint" id="hint" hidden>Drag my photo, tap the floor or use the arrow keys. The robot follows and stops 1.35 m away. <button type="button" id="turn" hidden>Turn the robot</button></p>
 </header>
 
 <main>
-<section class="thesis band wrap" id="thesis">
-  <div class="split">
-    <h2>A medical robot that follows its person</h2>
-    <div>
+<section class="thesis right" id="thesis">
+  <h2>A medical robot that follows its person</h2>
+  <div class="views">
+    <img width="697" height="394" src="img/follow-383.webp" alt="Robot camera view: person locked in a green box, walking down a corridor">
+    <div class="say">
       <p>RAMA 3.0 is an assistant robot meant to accompany healthcare workers. For my undergraduate thesis (2026) I designed its human-following mode on ROS 2, running on an NVIDIA Jetson Xavier NX.</p>
-      <p>A depth camera finds people with YOLOv8n. A lightweight tracker fills the gaps between detections, and a Kalman filter with clothing colours keeps hold of the right person. A 30 Hz controller then steers the robot to stay 1.35 m behind.</p>
+      <p>A depth camera finds people with YOLOv8n. A lightweight tracker fills the gaps between detections, and a Kalman filter with clothing colours keeps hold of the right person. A 30 Hz controller then steers the robot to stay 1.35&nbsp;m behind.</p>
     </div>
+    <img width="697" height="394" src="img/follow-371.webp" alt="Robot camera view: person locked beside a doorway">
+    <img width="697" height="394" src="img/follow-395.webp" alt="Robot camera view: person locked while turning">
+    <img width="697" height="394" src="img/follow-401.webp" alt="Robot camera view: person locked near a window">
+    <p class="note">Four moments from the robot's own camera.</p>
   </div>
-  <div class="frames">
-    <img src="img/follow-383.webp" alt="Robot camera view: person locked in a green box, walking down a corridor">
-    <img src="img/follow-371.webp" alt="Robot camera view: person locked beside a doorway">
-    <img src="img/follow-395.webp" alt="Robot camera view: person locked while turning">
-    <img src="img/follow-401.webp" alt="Robot camera view: person locked near a window">
-  </div>
-  <p class="note">Frames from the robot's own camera during a following test.</p>
+  <p class="loud">It detected the person in 100% of test frames from 0.5 to 3 m, updated their position 21.5 times a second, and turned a forward command into wheel motion in 0.16 s on average.</p>
+</section>
 
-  <div class="split data">
+<section class="tests left" id="tests">
+  <h2>How well did it keep its distance?</h2>
+  <p class="lead">The goal was 1.35 m. With the best tuning it was off by 18.7 cm on average, while the person walked, turned and stopped. Pick a tuning, then slide through a real recording.</p>
+  <div class="tunings" id="tunings" role="group" aria-label="Controller tuning"></div>
+  <p class="cap" id="follow-title" role="status"></p>
+  <svg id="follow-chart" role="img" aria-label="Distance between robot and person over time. The slider below reads out each moment."></svg>
+  <input type="range" id="scrub" min="0" value="0" aria-label="Moment in the recording">
+  <p class="read" id="follow-read"></p>
+  <ul class="key"><li><i class="k-line"></i>distance (m)</li><li><i class="k-keep"></i>goal, 1.35 m</li><li><i class="k-stop"></i>stop limit, 0.95 m</li><li><i class="k-gap"></i>person not locked</li></ul>
+  <p class="note">A swing is a change from too far to too close, or from too far left to too far right. Averages cover 9 Optimal runs and 3 each of the others. The person walked freely every time, so read the differences as a tendency, not proof.</p>
+
+  <div class="pair">
     <div>
       <h3>Calibration cut the distance error from 27 cm to 3.9 cm</h3>
-      <svg id="chart" role="img" aria-label="Distance read by the robot at 0.5 to 3 metres, before and after calibration. After calibration, readings stay close to the true distance."></svg>
-      <p class="note">Distance read by the robot against a tape measure. A repeat session gave an average error of 8.6 cm.</p>
+      <svg id="chart" role="img" aria-label="Distance read by the robot at 0.5 to 3 metres, before and after calibration. After calibration, readings stay close to the true distance. True distance 0.5, 1, 1.5, 2, 2.5, 3 m. Before: 0.62, 1.15, 1.73, 2.28, 2.75, 3.58. After: 0.52, 0.98, 1.47, 1.93, 2.42, 3.01."></svg>
+      <p>The depth camera read too far, and the error grew with distance. A linear correction fixed that. A repeat session gave an average error of 8.6 cm.</p>
     </div>
     <div>
-      <dl class="nums">
-        <div><dt>detection rate from 0.5 to 3 m</dt><dd>100%</dd></div>
-        <div><dt>average tracking rate</dt><dd>21.5 Hz</dd></div>
-        <div><dt>average distance error while following, best tuning</dt><dd>18.7 cm</dd></div>
-        <div><dt>average delay from forward command to wheel motion</dt><dd>0.16 s</dd></div>
-      </dl>
-      <p class="limit"><b>What doesn't work yet:</b> when someone in similar clothes fully blocked the target, the robot kept its lock in only 1 of 5 trials. Colour alone isn't enough, so the next step is a learned re-identification model.</p>
+      <h3>What doesn't work yet: it kept its lock in 1 of 5 blocked views</h3>
+      <svg id="lock-chart" role="img" aria-label="Lock state over time in five trials. Trials 1 to 4 end with the lock released. Trial 5 loses the person for a moment and ends locked."></svg>
+      <p class="read" id="lock-read">Point at a bar, or tap it, to read it.</p>
+      <ul class="key"><li><i class="k-lock"></i>locked</li><li><i class="k-guess"></i>guessing the position</li><li><i class="k-lost"></i>lost</li><li><i class="k-free"></i>released</li><li><i class="k-hide"></i>person blocked</li></ul>
+      <p>Someone in similar clothes stood fully in front of the target. The robot gives up after about 1 to 2 seconds without seeing its person. Colour alone isn't enough, so the next step is a longer hold and a learned re-identification model.</p>
     </div>
   </div>
 </section>
 
-<section class="band wrap" id="projects">
-  <h2>Other projects</h2>
-  <div id="big"></div>
-  <div id="small"></div>
+<section class="projects right" id="projects">
+  <h2>Other things I've built</h2>
+  <div id="work"></div>
   <noscript><p>Turn on JavaScript to see the project list.</p></noscript>
 </section>
 
-<section class="about band wrap" id="about">
-  <h2>Background</h2>
-  <div class="cols">
-    <div><h3>Education</h3><ul>
-      <li><b>Politeknik Negeri Semarang</b><span>Applied Bachelor's in Electronics Engineering Technology, 2023 to present</span></li>
-      <li><b>SMA Trensains Muhammadiyah Sragen</b><span>Natural Sciences, graduated 2023</span></li>
-    </ul></div>
-    <div><h3>Awards</h3><ul>
-      <li><b>Gold medal, IIIEX 2026</b><span>Indonesia International Invention Expo</span></li>
-      <li><b>Silver medal, IIIEX 2025</b><span>Indonesia International Invention Expo</span></li>
-      <li><b>Gold medal, AISEEF 2023</b><span>ASEAN Innovative Science Environmental and Entrepreneur Fair</span></li>
-      <li><b>Silver medal, I2ASPO 2022</b><span>Indonesia International Applied Science Project Olympiad</span></li>
-    </ul></div>
-    <div><h3>Skills</h3><ul>
-      <li><b>Embedded systems</b><span>ESP32, Arduino, M5Stack, sensor interfacing, Modbus</span></li>
-      <li><b>Robotics</b><span>ROS 2, RGB-D vision, tracking, wheel odometry</span></li>
-      <li><b>Hardware</b><span>PCB design, prototyping, SOLIDWORKS</span></li>
-      <li><b>Languages</b><span>Indonesian (native), English (limited working), Arabic (elementary)</span></li>
-    </ul></div>
+<section class="about left" id="about">
+  <h2>How I got here</h2>
+  <ol class="stops">
+    <li><b>2022</b><div><h3>Silver medal, I2ASPO</h3><p>Indonesia International Applied Science Project Olympiad, with the UPAFOAM roof tiles.</p></div></li>
+    <li><b>2023</b><div><h3>Gold medal, AISEEF</h3><p>ASEAN Innovative Science Environmental and Entrepreneur Fair, with the cattle feed.</p>
+      <h3>From school to Politeknik Negeri Semarang</h3><p>Graduated in Natural Sciences from SMA Trensains Muhammadiyah Sragen, then started an Applied Bachelor's in Electronics Engineering Technology.</p></div></li>
+    <li><b>2025</b><div><h3>Silver medal, IIIEX</h3><p>Indonesia International Invention Expo, with the PRIME glove.</p></div></li>
+    <li><b>2026</b><div><h3>Gold medal, IIIEX</h3><p>With the MACS conveyor.</p>
+      <h3>Industrial Automation Technician Training</h3><p>November 2026.</p>
+      <h3>Undergraduate thesis on RAMA 3.0</h3><p>The robot that has been following you down this page.</p></div></li>
+  </ol>
+  <div class="skills">
+    <h2>What I work with</h2>
+    <dl>
+      <div><dt>Embedded systems</dt><dd>ESP32, Arduino, M5Stack, sensor interfacing</dd></div>
+      <div><dt>Robotics</dt><dd>ROS 2, RGB-D vision, tracking, wheel odometry</dd></div>
+      <div><dt>Industrial automation</dt><dd>HMI, cloud SCADA, Modbus RS485</dd></div>
+      <div><dt>Hardware</dt><dd>PCB design, prototyping, SOLIDWORKS</dd></div>
+      <div><dt>Languages</dt><dd>Indonesian (native), English (limited working), Arabic (elementary)</dd></div>
+    </dl>
   </div>
 </section>
 </main>
 
-<footer class="band wrap" id="contact">
+<footer class="left" id="contact">
   <h2>Have something to build? Write to me.</h2>
-  <div class="links">
-    <a href="mailto:oryza.ilyass@gmail.com">oryza.ilyass@gmail.com</a>
-    <a href="https://www.linkedin.com/in/oryzailyas">LinkedIn</a>
-    <a href="https://github.com/Oryza-tech">GitHub</a>
-  </div>
+  <a class="mail" href="mailto:oryza.ilyass@gmail.com">oryza.ilyass<wbr>@gmail.com</a>
+  <p class="links"><a href="https://www.linkedin.com/in/oryzailyas">LinkedIn</a><a href="https://github.com/Oryza-tech">GitHub</a><a href="CV-Oryza-Ilyas-Aryaduta.pdf">CV</a></p>
 </footer>
+</div>
 <script src="data.js"></script>
 <script src="script.js"></script>
+<script src="tests-data.js"></script>
+<script src="tests.js"></script>
 <script src="model/rama-model.js"></script>
 <script src="model/rama-view.js"></script>
 <script src="robot.js"></script>
+<script src="tape.js"></script>
 </body>
 </html>

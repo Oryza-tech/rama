@@ -4,3 +4,4 @@ model/rama-parts.npz
 model/build_rama.py
 model/__pycache__/
 README.md
+.claude/

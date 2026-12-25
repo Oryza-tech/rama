@@ -25,7 +25,10 @@
   let v = 0, face = 1;             // kecepatan robot, arah hadap (1 = kanan)
   let drag = null, last = 0, frame = 0;
   let body = BODY_YAW;                    // arah badan sekarang
+  let pose = 0;                           // putaran tetap dari tombol "Turn the robot"
   let spin = 0, twist = null;             // putaran tambahan saat robot digeser pengunjung
+
+  const turn = document.getElementById("turn");
 
   // Model 3D. Kalau WebGL tidak ada, gambar robot.webp tetap dipakai.
   const canvas = document.createElement("canvas");
@@ -36,7 +39,7 @@
     canvas.setAttribute("aria-label", still.alt);
     robot.append(canvas);
     robot.classList.add("solid");
-    canvas.addEventListener("webglcontextlost", () => { view = null; canvas.remove(); robot.classList.remove("solid"); });
+    canvas.addEventListener("webglcontextlost", () => { view = null; turn.hidden = true; canvas.remove(); robot.classList.remove("solid"); });
   }
 
   const gapOn = (side, r) => side > 0 ? tx - r - rw : r - tx - tw;
@@ -55,14 +58,14 @@
     target.style.transform = `translateX(${tx}px)`;
     beam.style.transform = `translateX(${face > 0 ? rx + rw : tx + tw}px)`;
     beam.style.width = `${gap}px`;
-    if (view) view.draw(body + spin);
+    if (view) view.draw(body + spin + pose);
     readout.textContent = `${(gap / ppm).toFixed(2)} m`;
   }
 
   function describe() {
     target.setAttribute("aria-valuemax", ((W - tw) / ppm).toFixed(1));
     target.setAttribute("aria-valuenow", (goal / ppm).toFixed(1));
-    target.setAttribute("aria-valuetext", `${(goal / ppm).toFixed(1)} metres from the left, robot ${readout.textContent} away`);
+    target.setAttribute("aria-valuetext", `${(goal / ppm).toFixed(1)} metres from the left` + (frame ? "" : `, robot ${readout.textContent} away`));
   }
 
   function tick(now) {
@@ -169,12 +172,15 @@
     moveTo(e.clientX - scene.getBoundingClientRect().left - tw / 2);
   });
 
+  turn.hidden = !view;
+  turn.addEventListener("click", () => { pose += Math.PI / 4; if (!frame) render(); });
+
   // Mulai: foto berjalan ke kanan, robot ikut, supaya pengunjung langsung paham.
   measure();
   scene.classList.add("live");
   target.tabIndex = 0;
   target.setAttribute("role", "slider");
-  target.setAttribute("aria-label", "Oryza's position in front of the robot");
+  target.setAttribute("aria-label", "Photo of Oryza, position in front of the robot");
   target.setAttribute("aria-valuemin", "0");
   document.getElementById("hint").hidden = false;
   const start = Math.max((W - tw) * 0.72, Math.min(W - tw, rw + KEEP * ppm));
