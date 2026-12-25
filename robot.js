@@ -72,12 +72,12 @@
     const dt = Math.min(0.032, (now - last) / 1000);
     last = now;
     const walk = WALK * ppm * dt;
-    tx = drag ? goal : tx + clamp(goal - tx, -walk, walk);
+    tx = drag || calm.matches ? goal : tx + clamp(goal - tx, -walk, walk);
     chooseSide();
     const err = face * Math.max(0, gapOn(face, rx) - KEEP * ppm);   // hanya maju
     const want = clamp(err * GAIN, -MAX_SPEED * ppm, MAX_SPEED * ppm);
     v += clamp(want - v, -MAX_ACCEL * ppm * dt, MAX_ACCEL * ppm * dt);
-    rx = clamp(rx + v * dt, 0, W - rw);
+    rx = clamp(rx + (calm.matches ? err : v * dt), 0, W - rw);
     const bodyTo = face * (BODY_YAW + DRIVE_YAW * Math.min(1, Math.abs(v) / ppm / 2));
     const ease = rate => calm.matches ? 1 : 1 - Math.exp(-rate * dt);
     body += (bodyTo - body) * ease(7);

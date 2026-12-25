@@ -8,7 +8,7 @@
   const span = Math.max(...FOLLOW.map(f => f.d.length)) - 1;
   let run = 1;
   const X = i => L + (fsvg.clientWidth - L - R) * i / span, Y = m => H - B - (H - T - B) * (m - .8) / 1.6;
-  $("tunings").innerHTML = FOLLOW.map(f => `<button type="button"><b>${f.name}</b><strong>${f.err.toFixed(1)} cm</strong>
+  $("tunings").innerHTML = FOLLOW.map(f => `<button type="button"><b>${f.name}</b> <strong>${f.err.toFixed(1)} cm</strong>
     <span>average distance error</span><span>${f.turn.toFixed(1)}° off direction</span><span>${f.swing.toFixed(1)} swings a minute</span><span>locked ${f.lock.toFixed(1)}% of the time</span></button>`).join("");
   const btns = [...$("tunings").querySelectorAll("button")];
   function cursor() {
@@ -22,14 +22,14 @@
   function drawFollow() {
     if (!fsvg.clientWidth) return;
     const d = FOLLOW[run].d;
-    let line = "", gaps = "", pen = false;
+    let line = "", gaps = "", feet = "", pen = false;
     d.forEach((m, i) => {
-      if (m == null) { gaps += `<rect x="${X(i - .5)}" y="${T}" width="${X(1) - X(0) + .5}" height="${H - T - B}"/>`; pen = false; }
+      if (m == null) { gaps += `<rect x="${X(i - .5)}" y="${T}" width="${X(1) - X(0) + .5}" height="${H - T - B}"/>`; feet += `M${X(i - .5)} ${H - B - 2}H${X(i + .5) + .5}`; pen = false; }
       else { line += `${pen ? "L" : "M"}${X(i).toFixed(1)} ${Y(m).toFixed(1)}`; pen = true; }
     });
     fsvg.innerHTML = [1, 1.5, 2].map(v => `<path d="M${L} ${Y(v)}H${fsvg.clientWidth - R}" stroke="#14224f" stroke-opacity=".2"/><text x="${L - 8}" y="${Y(v) + 5}" text-anchor="end">${v.toFixed(1)}</text>`).join("")
       + [0, 20, 40, 60].map(s => `<text x="${X(s * HZ)}" y="${H - 8}" text-anchor="middle">${s}${s ? "" : " s"}</text>`).join("")
-      + `<g fill="#fff" opacity=".6">${gaps}</g>
+      + `<g fill="#fff" opacity=".6">${gaps}</g><path d="${feet}" stroke="#14224f" stroke-width="4"/>
       <path d="M${L} ${Y(KEEP)}H${fsvg.clientWidth - R}" stroke="#14224f" stroke-width="2" stroke-dasharray="8 7"/>
       <path d="M${L} ${Y(STOP)}H${fsvg.clientWidth - R}" stroke="#c8201a" stroke-width="2.5" stroke-dasharray="2 5"/>
       <path d="${line}" fill="none" stroke="#22388f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g class="cur"></g>`;
