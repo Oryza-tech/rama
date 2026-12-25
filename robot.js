@@ -25,7 +25,7 @@
   let v = 0, face = 1;             // kecepatan robot, arah hadap (1 = kanan)
   let drag = null, last = 0, frame = 0;
   let body = BODY_YAW;                    // arah badan sekarang
-  let pose = 0;                           // putaran tetap dari tombol "Turn the robot"
+  let pose = 0;                           // putaran dari tombol "Turn the robot", hilang saat robot jalan lagi
   let spin = 0, twist = null;             // putaran tambahan saat robot digeser pengunjung
 
   const turn = document.getElementById("turn");
@@ -56,8 +56,8 @@
     robot.style.transform = `translateX(${rx}px) rotate(${tilt}deg)`;
     robot.classList.toggle("left", face < 0);
     target.style.transform = `translateX(${tx}px)`;
-    beam.style.transform = `translateX(${face > 0 ? rx + rw : tx + tw}px)`;
-    beam.style.width = `${gap}px`;
+    const from = face > 0 ? rx + rw : tx + tw;
+    beam.style.clipPath = `inset(-4px ${W - from - gap}px 0 ${from}px)`;
     if (view) view.draw(body + spin + pose);
     readout.textContent = `${(gap / ppm).toFixed(2)} m`;
   }
@@ -98,6 +98,7 @@
 
   function moveTo(x) {
     goal = clamp(x, 0, W - tw);
+    if (pose) { spin = Math.atan2(Math.sin(spin + pose), Math.cos(spin + pose)); pose = 0; }   // kembali menghadap foto
     wake();
   }
 

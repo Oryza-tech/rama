@@ -42,6 +42,6 @@ const PROJECTS = [
     meta: "2022, high school research. Silver medal, I2ASPO 2022",
     text: "Lightweight concrete roof tiles that put waste palm fibre and styrofoam to use.",
     tech: ["Applied research"],
-    images: [{ src: "img/rooftile.webp", w: 800, h: 969, alt: "A finished concrete roof tile" }]
+    images: [{ src: "img/rooftile.webp", w: 640, h: 775, alt: "A finished concrete roof tile" }]
   }
 ];

@@ -1,6 +1,7 @@
 // Proyek dari data.js: yang pertama tampil lebar, yang kedua bisa dibuka-tutup, sisanya berjajar.
 const pic = i => `<img src="${i.src}" alt="${i.alt}" width="${i.w}" height="${i.h}" loading="lazy">`;
-const words = p => `<h3>${p.title}</h3><p class="meta">${p.meta}</p><p>${p.text}</p>${p.role ? `<p class="role"><b>My part:</b> ${p.role}</p>` : ""}<p class="tech">${p.tech.join(", ")}</p>`;
+const title = t => t.replace(/\b(MACS|PRIME|UPAFOAM)\b/, '<span translate="no">$1</span>');   // nama jangan ikut diterjemahkan
+const words = p => `<h3>${title(p.title)}</h3><p class="meta">${p.meta}</p><p>${p.text}</p>${p.role ? `<p class="role"><b>My part:</b> ${p.role}</p>` : ""}<p class="tech">${p.tech.join(", ")}</p>`;
 const [wide, hand, ...rest] = PROJECTS;
 document.getElementById("work").innerHTML = `
   <article class="wide"><div class="pics">${wide.images.map(pic).join("")}</div><div class="txt">${words(wide)}</div></article>
